@@ -32,6 +32,13 @@ def phonemizer_fixture() -> ChinesePhonemizer:
     return ChinesePhonemizer(model_dir=MODEL_DIR)
 
 
+def test_uppercase_latin_letters(phonemizer: ChinesePhonemizer) -> None:
+    assert phonemizer.phonemize("Let us pass on.") == [list("let us pass on.")]
+    assert phonemizer.phonemize("请说 OK。") == [
+        ["q", "ing", "3", "sh", "uo", "1", " ", "o", "k", "。"]
+    ]
+
+
 def test_phonemize(phonemizer: ChinesePhonemizer) -> None:
     phonemes = phonemizer.phonemize("卡尔普陪外孙玩滑梯。 假语村言别再拥抱我。")
     assert phonemes == [
